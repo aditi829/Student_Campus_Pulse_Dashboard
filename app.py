@@ -14,8 +14,11 @@ CORS(app)
 # =========================================================
 # LOAD CLEANED DATA ONLY
 # =========================================================
-df = pd.read_excel(r"C:\Users\dell\Documents\PROJECTS\Student Campus Pulse Satisfaction Dashboard\cleaned_data.xlsx",engine='openpyxl')
+df = pd.read_excel(r"c:\Users\dell\Documents\PROJECTS\Student Campus Pulse Satisfaction Dashboard\cleaned_data.xlsx",engine='openpyxl')
 
+# Fix: notebook me pd.Categorical ne "Unknown" ko NaN bana diya tha
+# Isliye yahan dubara fill kar rahe hain
+df['academic_year'] = df['academic_year'].fillna('Unknown')
 
 # =========================================================
 # FILTER FUNCTION
